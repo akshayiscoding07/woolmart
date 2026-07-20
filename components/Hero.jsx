@@ -1,42 +1,101 @@
 'use client';
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import styles from './Hero.module.css';
 
+const HERO_IMAGES = [
+  '/hero_wool_1.png',
+  '/hero_wool_2.png',
+  '/hero_wool_3.png',
+  '/hero_wool_4.png'
+];
+
 export default function Hero() {
+  const [currentIdx, setCurrentIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIdx((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, 5000); // Change image every 5 seconds
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className={styles.hero}>
+      <AnimatePresence>
+        <motion.img
+          key={currentIdx}
+          src={HERO_IMAGES[currentIdx]}
+          alt="Hero background"
+          className={styles.bgImage}
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.5, ease: 'easeInOut' }}
+        />
+      </AnimatePresence>
       <div className={styles.overlay}></div>
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className={styles.video}
-        poster="https://images.unsplash.com/photo-1551524164-687a55dd1126?q=80&w=2000&auto=format&fit=crop"
-      >
-        <source src="https://player.vimeo.com/external/498835843.sd.mp4?s=d03e5c9b60b7eb81f5c310fb13c9fb60d7fb473d&profile_id=164&oauth2_token_id=57447761" type="video/mp4" />
-      </video>
 
       <div className={styles.content}>
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
+          transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
+          className={styles.subtitle}
+        >
+          Explore The New Collection
+        </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
           className={styles.title}
         >
           Built for Every<br />Winter Journey.
         </motion.h1>
-        
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
+          transition={{ duration: 1, ease: 'easeOut', delay: 0.8 }}
           className={styles.actions}
         >
-          <a href="/shop/men" className={styles.btnPrimary}>Shop Men</a>
-          <a href="/shop/women" className={styles.btnSecondary}>Shop Women</a>
+          <a href="/shop/men" className={styles.btnPrimary}>
+            Shop Men <ArrowRight size={16} />
+          </a>
+          <a href="/shop/women" className={styles.btnSecondary}>
+            Shop Women <ArrowRight size={16} />
+          </a>
         </motion.div>
       </div>
+
+      <div className={styles.sliderControls}>
+        {HERO_IMAGES.map((_, idx) => (
+          <button
+            key={idx}
+            className={`${styles.dot} ${idx === currentIdx ? styles.dotActive : ''}`}
+            onClick={() => setCurrentIdx(idx)}
+            aria-label={`Go to slide ${idx + 1}`}
+          />
+        ))}
+      </div>
+
+      <motion.div
+        className={styles.scrollIndicator}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+      >
+        <span className={styles.scrollText}>Scroll</span>
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+        >
+          <ChevronDown size={20} strokeWidth={1.5} />
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

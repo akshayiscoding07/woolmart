@@ -8,7 +8,7 @@ const products = [
     id: 1,
     name: 'Merino Alpine Jacket',
     price: '$345',
-    image: 'https://images.unsplash.com/photo-1544923642-1e96a40e90c6?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop',
     tag: 'Bestseller',
   },
   {

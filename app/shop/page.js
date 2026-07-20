@@ -9,7 +9,7 @@ const products = [
     id: 1,
     name: 'Merino Alpine Jacket',
     price: '$345',
-    image: 'https://images.unsplash.com/photo-1544923642-1e96a40e90c6?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop',
     tag: 'Bestseller',
   },
   {
@@ -35,13 +35,13 @@ const products = [
     id: 5,
     name: 'Glacier Down Parka',
     price: '$550',
-    image: 'https://images.unsplash.com/photo-1559150033-d95a16d00df7?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1485809052957-5113b0ff51af?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: 6,
     name: 'Merino Base Layer Pants',
     price: '$110',
-    image: 'https://images.unsplash.com/photo-1550995333-356ee79bdf93?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?q=80&w=800&auto=format&fit=crop',
   }
 ];
 

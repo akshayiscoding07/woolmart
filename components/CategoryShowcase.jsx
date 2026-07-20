@@ -12,7 +12,7 @@ const categories = [
   {
     id: 2,
     title: 'Thermals',
-    image: 'https://images.unsplash.com/photo-1577002014169-25f05a9603be?q=80&w=1000&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1000&auto=format&fit=crop',
     link: '/shop/thermals',
   },
   {
@@ -24,7 +24,7 @@ const categories = [
   {
     id: 4,
     title: 'Accessories',
-    image: 'https://images.unsplash.com/photo-1542475458-132d0ff124d6?q=80&w=1000&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1000&auto=format&fit=crop',
     link: '/shop/accessories',
   },
 ];

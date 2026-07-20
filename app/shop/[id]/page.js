@@ -12,8 +12,8 @@ const product = {
   reviews: 124,
   description: 'Engineered for the harshest alpine environments, this jacket combines our proprietary Merino wool blend with a weather-resistant shell. It offers unparalleled warmth-to-weight ratio, ensuring you stay comfortable whether you are summiting a peak or navigating the city in winter.',
   images: [
-    'https://images.unsplash.com/photo-1544923642-1e96a40e90c6?q=80&w=1200&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1551028719-01c1eb5fe81a?q=80&w=1200&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop',
     'https://images.unsplash.com/photo-1520116468816-95b69f847357?q=80&w=1200&auto=format&fit=crop'
   ],
   colors: ['#111111', '#556b2f', '#8c2c2c'],
