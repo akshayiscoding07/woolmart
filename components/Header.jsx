@@ -8,6 +8,7 @@ import styles from './Header.module.css';
 export default function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
     <>
@@ -28,11 +29,37 @@ export default function Header() {
           <button aria-label="Cart" className={styles.iconBtn} onClick={() => setIsCartOpen(true)}>
             <ShoppingBag size={20} />
           </button>
-          <button aria-label="Menu" className={styles.menuBtn}>
+          <button aria-label="Menu" className={styles.menuBtn} onClick={() => setIsMobileMenuOpen(true)}>
             <Menu size={20} />
           </button>
         </div>
       </header>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div 
+            className={styles.mobileMenu}
+            initial={{ x: '-100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '-100%' }}
+            transition={{ type: 'tween', duration: 0.3 }}
+          >
+            <div className={styles.mobileMenuHeader}>
+              <div className={styles.logo}>WOOLMART</div>
+              <button onClick={() => setIsMobileMenuOpen(false)} className={styles.iconBtn}>
+                <X size={24} />
+              </button>
+            </div>
+            <nav className={styles.mobileNav}>
+              <Link href="/shop/men" onClick={() => setIsMobileMenuOpen(false)}>Men</Link>
+              <Link href="/shop/women" onClick={() => setIsMobileMenuOpen(false)}>Women</Link>
+              <Link href="/collections" onClick={() => setIsMobileMenuOpen(false)}>Collections</Link>
+              <Link href="/about" onClick={() => setIsMobileMenuOpen(false)}>About</Link>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {isSearchOpen && (
